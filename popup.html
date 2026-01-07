@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Transcript Fetcher</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+    }
+
+    .status-dot.error {
+      background: #f44336;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .instructions {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .instructions h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .instructions ol {
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+    }
+
+    .features {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+
+    .features h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: #f0f0ff;
+      color: #667eea;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      background: #f9f9f9;
+      border-top: 1px solid #eee;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .quick-action {
+      margin-top: 16px;
+    }
+
+    .quick-action button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .quick-action button:hover {
+      opacity: 0.9;
+    }
+
+    .quick-action button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>YouTube Transcript Fetcher</h1>
+    <p>One-click transcripts for any video</p>
+  </div>
+
+  <div class="content">
+    <div class="status">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-text">Checking API status...</span>
+    </div>
+
+    <div class="instructions">
+      <h3>How to use:</h3>
+      <ol>
+        <li>Go to any YouTube video</li>
+        <li>Click the <strong>Transcript</strong> button near the video</li>
+        <li>View, search, or copy the transcript</li>
+      </ol>
+    </div>
+
+    <div class="quick-action">
+      <button id="fetch-btn" disabled>Fetch Current Video Transcript</button>
+    </div>
+
+    <div class="features">
+      <h3>Features:</h3>
+      <div class="feature-list">
+        <span class="feature-tag">Click timestamps</span>
+        <span class="feature-tag">Search text</span>
+        <span class="feature-tag">Copy all</span>
+        <span class="feature-tag">Dark mode</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://api1.youtubesummaries.cc/docs" target="_blank">API Documentation</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
